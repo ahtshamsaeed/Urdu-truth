@@ -7,10 +7,11 @@ project, then copy `.env.example` to `.env.local` and fill in the project URL
 and publishable key from the Supabase project API settings. Never put a
 secret/service-role key in a `NEXT_PUBLIC_` variable or browser code.
 
-Apply `supabase/migrations/20261006230000_initial_profiles.sql` in the
-Supabase SQL Editor. It creates the user profile table, creates a profile when
-an Auth user signs up, and limits profile reads and updates to that user with
-Row Level Security.
+Apply both SQL files in `supabase/migrations/` in timestamp order in the
+Supabase SQL Editor. The migrations create the user profile table and
+automatically create a profile when an Auth user signs up. They also create
+the `checks` table used by fact-check history, with Row Level Security limiting
+each user to their own checks.
 
 In Supabase Authentication URL settings, add
 `http://localhost:3000/auth/callback` as a redirect URL (and add the deployed

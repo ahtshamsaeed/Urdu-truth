@@ -21,12 +21,21 @@ const inputClass =
 
 const passwordInputClass = `${inputClass} pr-11`;
 const labelClass = "mb-2 block text-[13px] font-medium text-slate-300";
+const accountExistsMessage =
+  "An account with this email already exists.";
 
 function getSignupErrorMessage(error: unknown) {
   const message =
     error instanceof Error ? error.message : "Account creation failed.";
   const normalizedMessage = message.toLowerCase();
 
+  if (
+    normalizedMessage.includes("already registered") ||
+    normalizedMessage.includes("already been registered") ||
+    normalizedMessage.includes("user already exists")
+  ) {
+    return accountExistsMessage;
+  }
   if (
     normalizedMessage.includes("weak password") ||
     normalizedMessage.includes("password should") ||
@@ -607,12 +616,30 @@ export default function Signup({
           </form>
 
           {errorMessage && (
-            <p
+            <div
               role="alert"
               className="mt-4 rounded-lg border border-rose-400/20 bg-rose-400/[0.08] px-3 py-2 text-[12px] leading-5 text-rose-200"
             >
-              {errorMessage}
-            </p>
+              <p>{errorMessage}</p>
+              {errorMessage === accountExistsMessage && (
+                <p className="mt-1.5">
+                  <Link
+                    href="/login"
+                    className="font-semibold underline underline-offset-2"
+                  >
+                    Sign in
+                  </Link>
+                  {" or "}
+                  <Link
+                    href="/forgot-password"
+                    className="font-semibold underline underline-offset-2"
+                  >
+                    reset your password
+                  </Link>
+                  .
+                </p>
+              )}
+            </div>
           )}
 
           <div className="my-5 flex items-center gap-3">
