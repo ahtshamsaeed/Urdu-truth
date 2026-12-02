@@ -33,7 +33,7 @@ const claims = [
 ];
 
 const panelClass =
-  "rounded-xl border border-white/[0.075] bg-[#0b1728]/85";
+  "rounded-2xl border border-white/[0.08] bg-[linear-gradient(145deg,rgba(13,28,47,0.96),rgba(8,18,33,0.94))] shadow-[0_14px_36px_rgba(0,0,0,0.14)]";
 
 const toneClass: Record<string, string> = {
   green: "border-emerald-400/20 bg-emerald-400/[0.09] text-emerald-300",
@@ -54,18 +54,18 @@ function PageHeader({
   action?: ReactNode;
 }) {
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-4 sm:mb-7">
+    <div className="mb-7 flex flex-wrap items-end justify-between gap-4 sm:mb-9">
       <div>
         {eyebrow && (
-          <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-cyan-300/80">
+          <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-300/85">
             {eyebrow}
           </p>
         )}
-        <h1 className="text-[22px] font-semibold tracking-[-0.035em] text-slate-100 sm:text-[26px]">
+        <h1 className="text-[25px] font-semibold tracking-[-0.04em] text-slate-100 sm:text-[30px]">
           {title}
         </h1>
         {description && (
-          <p className="mt-1.5 max-w-2xl text-[13px] leading-5 text-slate-400">
+          <p className="mt-2 max-w-2xl text-[14px] leading-6 text-slate-400">
             {description}
           </p>
         )}
@@ -91,19 +91,19 @@ function Panel({
   return (
     <section className={`${panelClass} ${className}`}>
       {(title || action) && (
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.055] px-4 py-3.5 sm:px-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.07] px-4 py-4 sm:px-6">
           <div>
             {title && (
-              <h2 className="text-[13px] font-semibold text-slate-200">{title}</h2>
+              <h2 className="text-[14px] font-semibold tracking-[-0.01em] text-slate-100">{title}</h2>
             )}
             {description && (
-              <p className="mt-1 text-[11px] text-slate-500">{description}</p>
+              <p className="mt-1 text-[12px] leading-5 text-slate-400">{description}</p>
             )}
           </div>
           {action}
         </div>
       )}
-      <div className="p-4 sm:p-5">{children}</div>
+      <div className="p-4 sm:p-6">{children}</div>
     </section>
   );
 }
@@ -122,8 +122,8 @@ function ActionLink({
       href={href}
       className={
         secondary
-          ? "inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-white/[0.1] px-3.5 text-xs font-medium text-slate-300 transition hover:border-cyan-300/30 hover:text-cyan-200"
-          : "inline-flex h-9 items-center justify-center gap-2 rounded-lg bg-cyan-400 px-3.5 text-xs font-semibold text-[#06111f] transition hover:bg-cyan-300"
+          ? "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/[0.12] px-4 text-[13px] font-medium text-slate-200 transition hover:border-cyan-300/40 hover:bg-cyan-300/[0.05] hover:text-cyan-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/60"
+          : "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-cyan-400 px-4 text-[13px] font-semibold text-[#06111f] shadow-[0_8px_24px_rgba(34,211,238,0.12)] transition hover:bg-cyan-300 hover:shadow-[0_10px_28px_rgba(34,211,238,0.2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200 focus-visible:ring-offset-2 focus-visible:ring-offset-[#070f1d]"
       }
     >
       {children}
@@ -134,7 +134,7 @@ function ActionLink({
 function StatusBadge({ tone, children }: { tone: string; children: ReactNode }) {
   return (
     <span
-      className={`inline-flex items-center rounded-md border px-2 py-1 text-[10px] font-semibold ${toneClass[tone] ?? toneClass.cyan}`}
+      className={`inline-flex items-center rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold ${toneClass[tone] ?? toneClass.cyan}`}
     >
       {children}
     </span>
@@ -159,12 +159,12 @@ function MetricCard({
         ? "text-emerald-300"
         : "text-slate-100";
   return (
-    <div className={`${panelClass} p-4`}>
-      <p className="text-[11px] text-slate-500">{label}</p>
-      <p className={`mt-2 text-[25px] font-semibold leading-none tracking-tight ${color}`}>
+    <div className={`${panelClass} p-4 sm:p-5`}>
+      <p className="text-[12px] font-medium text-slate-400">{label}</p>
+      <p className={`mt-3 text-[28px] font-semibold leading-none tracking-[-0.04em] ${color}`}>
         {value}
       </p>
-      <p className="mt-2 text-[10px] text-slate-500">{note}</p>
+      <p className="mt-3 text-[11px] leading-5 text-slate-400">{note}</p>
     </div>
   );
 }
@@ -180,10 +180,10 @@ function RecentChecks({ limit }: { limit?: number }) {
           className="grid gap-3 py-3 first:pt-0 last:pb-0 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center"
         >
           <div className="min-w-0">
-            <p className="truncate text-[13px] text-slate-200" lang="ur" dir="rtl">
+            <p className="truncate text-[14px] leading-6 text-slate-100" lang="ur" dir="rtl">
               {claim.text}
             </p>
-            <p className="mt-1 text-[10px] text-slate-500">{claim.source}</p>
+              <p className="mt-1 text-[11px] text-slate-400">{claim.source}</p>
           </div>
           <div className="flex items-center justify-between gap-3 sm:justify-end">
             <StatusBadge tone={claim.tone}>{claim.status}</StatusBadge>

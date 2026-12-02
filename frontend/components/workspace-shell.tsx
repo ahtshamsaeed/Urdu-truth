@@ -186,7 +186,7 @@ export default function WorkspaceShell({
   }
 
   return (
-    <div className="min-h-screen bg-[#070f1d] font-sans text-slate-100">
+    <div className="workspace-root min-h-screen font-sans text-slate-100">
       {isMenuOpen && (
         <button
           type="button"
