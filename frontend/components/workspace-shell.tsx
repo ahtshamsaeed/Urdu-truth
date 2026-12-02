@@ -216,7 +216,7 @@ export default function WorkspaceShell({
           <button
             type="button"
             aria-label="Close navigation menu"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] text-slate-300 transition hover:bg-white/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/60 md:hidden"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] text-slate-300 transition hover:bg-white/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/60 md:hidden"
             onClick={() => setIsMenuOpen(false)}
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" className="h-5 w-5" aria-hidden="true">
@@ -240,7 +240,7 @@ export default function WorkspaceShell({
                 href={item.href}
                 onClick={() => setIsMenuOpen(false)}
                 aria-current={active ? "page" : undefined}
-                className={`flex min-h-10 items-center gap-3 rounded-lg px-3 text-[13px] transition ${active ? "bg-cyan-400/[0.11] font-medium text-cyan-200 ring-1 ring-inset ring-cyan-300/[0.12]" : "text-slate-400 hover:bg-white/[0.04] hover:text-slate-100"}`}
+                className={`flex min-h-11 items-center gap-3 rounded-lg px-3 text-[13px] transition ${active ? "bg-cyan-400/[0.11] font-medium text-cyan-200 ring-1 ring-inset ring-cyan-300/[0.12]" : "text-slate-400 hover:bg-white/[0.04] hover:text-slate-100"}`}
               >
                 <UiIcon name={item.icon} className="h-[17px] w-[17px]" />
                 {item.label}
@@ -262,7 +262,7 @@ export default function WorkspaceShell({
           type="button"
           onClick={handleSignOut}
           disabled={isSigningOut}
-          className="mt-3 min-h-10 rounded-lg px-3 text-left text-[12px] font-medium text-slate-400 transition hover:bg-white/[0.04] hover:text-slate-100 disabled:cursor-wait disabled:opacity-60"
+          className="mt-3 min-h-11 rounded-lg px-3 text-left text-[12px] font-medium text-slate-400 transition hover:bg-white/[0.04] hover:text-slate-100 disabled:cursor-wait disabled:opacity-60"
         >
           {isSigningOut ? "Signing out…" : "Sign out"}
         </button>
@@ -281,7 +281,7 @@ export default function WorkspaceShell({
             aria-label="Open navigation menu"
             aria-expanded={isMenuOpen}
             aria-controls="workspace-navigation"
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.08] text-slate-300 hover:bg-white/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/60 md:hidden"
+            className="flex h-11 w-11 items-center justify-center rounded-lg border border-white/[0.08] text-slate-300 hover:bg-white/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/60 md:hidden"
             onClick={() => setIsMenuOpen(true)}
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" className="h-5 w-5" aria-hidden="true">
@@ -310,7 +310,7 @@ export default function WorkspaceShell({
           <button
             type="button"
             aria-label="Notifications"
-            className="relative flex h-9 w-9 items-center justify-center rounded-lg text-slate-400 transition hover:bg-white/[0.05] hover:text-white"
+            className="relative flex h-11 w-11 items-center justify-center rounded-lg text-slate-400 transition hover:bg-white/[0.05] hover:text-white"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-[18px] w-[18px]" aria-hidden="true">
               <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" strokeLinecap="round" strokeLinejoin="round" />
