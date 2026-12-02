@@ -1,5 +1,5 @@
-import { CheckPostScreen } from "../../../components/workspace-screens";
+import CheckPostForm from "../../../components/check-post-form";
 
 export default function CheckPostPage() {
-  return <CheckPostScreen />;
+  return <CheckPostForm />;
 }

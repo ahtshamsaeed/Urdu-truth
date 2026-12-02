@@ -4,36 +4,115 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
-import { authRequest, type AuthenticatedUser } from "../../lib/auth-api";
+import {
+  createSupabaseBrowserClient,
+  setSessionPreference,
+} from "../../lib/supabase/client";
 
-export default function Login() {
+function getLoginErrorMessage(error: unknown) {
+  const message =
+    error instanceof Error ? error.message : "Sign in failed. Please try again.";
+  const normalizedMessage = message.toLowerCase();
+
+  if (
+    normalizedMessage.includes("invalid login") ||
+    normalizedMessage.includes("invalid credentials") ||
+    normalizedMessage.includes("email not confirmed")
+  ) {
+    return "The email or password is incorrect, or the email has not been confirmed.";
+  }
+  if (
+    normalizedMessage.includes("too many requests") ||
+    normalizedMessage.includes("rate limit")
+  ) {
+    return "Too many sign-in attempts. Please wait a few minutes and try again.";
+  }
+  if (
+    error instanceof TypeError ||
+    normalizedMessage.includes("failed to fetch") ||
+    normalizedMessage.includes("network")
+  ) {
+    return "A network error prevented sign-in. Check your connection and try again.";
+  }
+  return "Sign in failed. Please try again.";
+}
+
+export default function Login({
+  initialError,
+  passwordUpdated,
+}: {
+  initialError?: string;
+  passwordUpdated?: boolean;
+}) {
   const router = useRouter();
-  const [errorMessage, setErrorMessage] = useState("");
+  const [errorMessage, setErrorMessage] = useState(() => {
+    if (initialError === "oauth_callback_failed") {
+      return "Google sign-in could not be completed. Please try again.";
+    }
+    if (initialError === "missing_auth_code") {
+      return "The sign-in link is invalid or has expired.";
+    }
+    if (initialError === "session_verification_failed") {
+      return "Your session could not be verified. Please sign in again.";
+    }
+    return "";
+  });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
+  const [rememberSession, setRememberSession] = useState(true);
 
   async function handleLogin(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (isSubmitting) return;
     setErrorMessage("");
     setIsSubmitting(true);
 
     const formData = new FormData(event.currentTarget);
+    const email = String(formData.get("email") ?? "").trim();
+    const password = String(formData.get("password") ?? "");
     try {
-      await authRequest<AuthenticatedUser>("/auth/login", {
-        method: "POST",
-        body: JSON.stringify({
-          identifier: formData.get("identifier"),
-          password: formData.get("password"),
-          remember_me: formData.get("remember") === "on",
-        }),
+      setSessionPreference(formData.get("remember") === "on");
+      const supabase = createSupabaseBrowserClient();
+      const { error } = await supabase.auth.signInWithPassword({
+        email,
+        password,
       });
-      router.replace("/dashboard");
+      if (error) throw error;
+
+      const requestedPath = new URLSearchParams(window.location.search).get(
+        "next",
+      );
+      const nextPath =
+        requestedPath?.startsWith("/") && !requestedPath.startsWith("//")
+          ? requestedPath
+          : "/dashboard";
+      router.replace(nextPath);
+    } catch (error) {
+      setErrorMessage(getLoginErrorMessage(error));
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
+
+  async function handleGoogleSignIn() {
+    setErrorMessage("");
+    setIsSubmitting(true);
+    try {
+      setSessionPreference(rememberSession);
+      const supabase = createSupabaseBrowserClient();
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo: `${window.location.origin}/auth/callback?next=/dashboard`,
+        },
+      });
+      if (error) throw error;
     } catch (error) {
       setErrorMessage(
         error instanceof Error
           ? error.message
-          : "Sign in failed. Please try again.",
+          : "Google sign-in could not be started. Please try again.",
       );
-    } finally {
       setIsSubmitting(false);
     }
   }
@@ -51,7 +130,6 @@ export default function Login() {
               alt=""
               width={52}
               height={52}
-              priority
               className="h-[46px] w-[46px] object-contain"
             />
             <span className="text-[13px] font-bold tracking-[0.17em] text-slate-200">
@@ -69,54 +147,77 @@ export default function Login() {
           </div>
 
           <form className="space-y-4" onSubmit={handleLogin}>
-            <div>
-              <label htmlFor="login-identifier" className="mb-2 block text-[13px] font-medium text-slate-300">
-                Email or phone number
+            <div className="mx-auto w-full max-w-[280px]">
+              <label htmlFor="login-email" className="mb-2 block text-[13px] font-medium text-slate-300">
+                Email address
               </label>
               <input
-                id="login-identifier"
-                name="identifier"
-                type="text"
-                autoComplete="username"
+                id="login-email"
+                name="email"
+                type="email"
+                autoComplete="email"
                 required
-                placeholder="you@example.com or +92 300 1234567"
-                className="h-11 w-full rounded-xl border border-slate-700/80 bg-[#07111f] px-4 text-[14px] text-white outline-none transition placeholder:text-slate-600 hover:border-slate-600 focus:border-cyan-400/80 focus:ring-4 focus:ring-cyan-400/[0.08]"
+                placeholder="you@example.com"
+                className="h-11 w-full rounded-xl border border-slate-700/80 bg-[#07111f] px-4 text-[14px] text-white outline-none transition placeholder:text-slate-400 hover:border-slate-600 focus:border-cyan-400/80 focus:ring-4 focus:ring-cyan-400/[0.08]"
               />
             </div>
 
-            <div>
+            <div className="mx-auto w-full max-w-[280px]">
               <div className="mb-2 flex items-center justify-between">
                 <label htmlFor="password" className="block text-[13px] font-medium text-slate-300">
                   Password
                 </label>
-                <button
-                  type="button"
-                  onClick={() => setErrorMessage("Password reset is not available yet.")}
+                <Link
+                  href="/forgot-password"
                   className="text-[12px] font-medium text-cyan-300/90 transition hover:text-cyan-200"
                 >
                   Forgot password?
+                </Link>
+              </div>
+              <div className="relative">
+                <input
+                  id="password"
+                  name="password"
+                  type={isPasswordVisible ? "text" : "password"}
+                  autoComplete="current-password"
+                  required
+                  placeholder="Enter your password"
+                  className="h-11 w-full rounded-xl border border-slate-700/80 bg-[#07111f] px-4 pr-11 text-[14px] text-white outline-none transition placeholder:text-slate-400 hover:border-slate-600 focus:border-cyan-400/80 focus:ring-4 focus:ring-cyan-400/[0.08]"
+                />
+                <button
+                  type="button"
+                  onClick={() => setIsPasswordVisible((visible) => !visible)}
+                  aria-label={isPasswordVisible ? "Hide password" : "Show password"}
+                  aria-pressed={isPasswordVisible}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded p-1 text-slate-400 transition hover:text-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden="true">
+                    <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                    <circle cx="12" cy="12" r="2.5" stroke="currentColor" strokeWidth="1.6" />
+                    {!isPasswordVisible && <path d="m4 4 16 16" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />}
+                  </svg>
                 </button>
               </div>
-              <input
-                id="password"
-                name="password"
-                type="password"
-                autoComplete="current-password"
-                required
-                placeholder="Enter your password"
-                className="h-11 w-full rounded-xl border border-slate-700/80 bg-[#07111f] px-4 text-[14px] text-white outline-none transition placeholder:text-slate-600 hover:border-slate-600 focus:border-cyan-400/80 focus:ring-4 focus:ring-cyan-400/[0.08]"
-              />
             </div>
 
-            <label htmlFor="remember" className="inline-flex cursor-pointer items-center gap-2.5 pt-0.5 text-[13px] text-slate-400">
-              <input id="remember" name="remember" type="checkbox" className="h-4 w-4 rounded border-slate-600 bg-[#07111f] accent-cyan-400 focus:ring-cyan-400" />
+            <label htmlFor="remember" className="mx-auto flex w-full max-w-[280px] cursor-pointer items-center gap-2.5 pt-0.5 text-[13px] text-slate-400">
+              <input
+                id="remember"
+                name="remember"
+                type="checkbox"
+                checked={rememberSession}
+                onChange={(event) =>
+                  setRememberSession(event.target.checked)
+                }
+                className="h-4 w-4 rounded border-slate-600 bg-[#07111f] accent-cyan-400 focus:ring-cyan-400"
+              />
               Remember me
             </label>
 
             <button
               type="submit"
               disabled={isSubmitting}
-              className="login-submit group relative mt-1 flex h-11 w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-cyan-400 px-4 text-[14px] font-semibold text-[#04111b] shadow-[0_8px_28px_rgba(34,211,238,0.16)] transition duration-200 hover:-translate-y-0.5 hover:bg-cyan-300 hover:shadow-[0_12px_32px_rgba(34,211,238,0.24)] active:translate-y-0 disabled:cursor-wait disabled:opacity-70"
+              className="login-submit group relative mx-auto mt-1 flex h-11 w-full max-w-[280px] items-center justify-center gap-2 overflow-hidden rounded-xl bg-cyan-400 px-4 text-[14px] font-semibold text-[#04111b] shadow-[0_8px_28px_rgba(34,211,238,0.16)] transition duration-200 hover:-translate-y-0.5 hover:bg-cyan-300 hover:shadow-[0_12px_32px_rgba(34,211,238,0.24)] active:translate-y-0 disabled:cursor-wait disabled:opacity-70"
             >
               {isSubmitting ? "Signing in..." : "Sign in"}
               <svg viewBox="0 0 20 20" fill="none" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true">
@@ -134,6 +235,15 @@ export default function Login() {
             </p>
           )}
 
+          {passwordUpdated && !errorMessage && (
+            <p
+              role="status"
+              className="mt-4 rounded-lg border border-emerald-400/20 bg-emerald-400/[0.08] px-3 py-2 text-[12px] leading-5 text-emerald-200"
+            >
+              Your password has been updated. Please sign in.
+            </p>
+          )}
+
           <div className="my-5 flex items-center gap-3">
             <span className="h-px flex-1 bg-slate-800" />
             <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-slate-600">Or continue with</span>
@@ -142,8 +252,9 @@ export default function Login() {
 
           <button
             type="button"
-            onClick={() => setErrorMessage("Google sign-in is not configured yet.")}
-            className="flex h-11 w-full items-center justify-center gap-3 rounded-xl border border-slate-700/80 bg-white/[0.02] text-[14px] font-medium text-slate-300 transition hover:border-slate-600 hover:bg-white/[0.05] hover:text-white"
+            onClick={handleGoogleSignIn}
+            disabled={isSubmitting}
+            className="mx-auto flex h-11 w-full max-w-[280px] items-center justify-center gap-3 rounded-xl border border-slate-700/80 bg-white/[0.02] text-[14px] font-medium text-slate-300 transition hover:border-slate-600 hover:bg-white/[0.05] hover:text-white disabled:cursor-wait disabled:opacity-70"
           >
             <svg
               viewBox="0 0 24 24"
@@ -170,7 +281,7 @@ export default function Login() {
             Continue with Google
           </button>
 
-          <p className="mt-6 text-center text-[13px] text-slate-500">
+          <p className="mt-6 text-center text-[14px] text-slate-400">
             Don&apos;t have an account?{" "}
             <Link href="/signup" className="font-semibold text-cyan-300 transition hover:text-cyan-200">
               Create account

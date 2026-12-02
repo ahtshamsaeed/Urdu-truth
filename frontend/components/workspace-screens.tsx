@@ -203,7 +203,7 @@ export function DashboardScreen() {
     <>
       <PageHeader
         eyebrow="Your workspace"
-        title="Welcome back, Ayesha"
+        title="Welcome back"
         description="Here’s a quick look at your recent fact-checking activity."
         action={<ActionLink href="/check"><UiIcon name="check" />Check a post</ActionLink>}
       />
@@ -612,21 +612,43 @@ export function SettingsScreen() {
   );
 }
 
-export function ProfileScreen() {
+export function ProfileScreen({
+  fullName,
+  email,
+  memberSince,
+}: {
+  fullName: string;
+  email: string;
+  memberSince: string;
+}) {
+  const initials = fullName
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join("")
+    .toUpperCase();
+
+  const memberSinceLabel = new Date(memberSince).toLocaleDateString(undefined, {
+    month: "long",
+    year: "numeric",
+  });
+
   return (
     <>
       <PageHeader eyebrow="Your account" title="Profile" description="Manage the profile details associated with this workspace." action={<button type="button" className="h-9 rounded-lg border border-white/[0.1] px-3.5 text-xs text-slate-300 transition hover:border-cyan-300/30 hover:text-cyan-200">Edit profile</button>} />
       <div className="grid gap-4 xl:grid-cols-[300px_1fr]">
         <section className={`${panelClass} p-5 text-center`}>
-          <div className="mx-auto flex h-[76px] w-[76px] items-center justify-center rounded-full bg-gradient-to-br from-cyan-300 to-teal-600 text-2xl font-semibold text-[#06111f] ring-4 ring-cyan-300/[0.08]">A</div>
-          <h2 className="mt-4 text-[15px] font-semibold text-slate-100">Ayesha Khan</h2>
+          <div className="mx-auto flex h-[76px] w-[76px] items-center justify-center rounded-full bg-gradient-to-br from-cyan-300 to-teal-600 text-2xl font-semibold text-[#06111f] ring-4 ring-cyan-300/[0.08]">{initials || "U"}</div>
+          <h2 className="mt-4 text-[15px] font-semibold text-slate-100">{fullName}</h2>
+          <p className="mt-1 break-all text-[11px] text-slate-400">{email}</p>
           <p className="mt-1 text-[11px] text-slate-500">UrduTruth member</p>
           <StatusBadge tone="green">Account active</StatusBadge>
-          <p className="mt-4 text-[10px] text-slate-600">Member since January 2026</p>
+          <p className="mt-4 text-[10px] text-slate-600">Member since {memberSinceLabel}</p>
         </section>
-        <Panel title="Personal information" description="Sample profile information">
+        <Panel title="Personal information" description="Your account information from Supabase">
           <dl className="grid gap-4 sm:grid-cols-2">
-            {[["Full name", "Ayesha Khan"], ["Email address", "ayesha@example.com"], ["Phone number", "+92 300 1234567"], ["Preferred language", "English · Urdu"]].map(([label, value]) => (
+            {[["Full name", fullName], ["Email address", email], ["Phone number", "Not provided"], ["Preferred language", "English · Urdu"]].map(([label, value]) => (
               <div className="rounded-lg border border-white/[0.055] bg-[#07111f]/70 p-3.5" key={label}><dt className="text-[10px] text-slate-500">{label}</dt><dd className="mt-1.5 text-[12px] text-slate-200">{value}</dd></div>
             ))}
           </dl>
