@@ -120,6 +120,17 @@ export default function WorkspaceShell({
     };
   }, [authAttempt, router]);
 
+  useEffect(() => {
+    if (!isMenuOpen) return;
+
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") setIsMenuOpen(false);
+    }
+
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, [isMenuOpen]);
+
   async function handleSignOut() {
     setIsSigningOut(true);
     setAuthError("");
@@ -186,20 +197,33 @@ export default function WorkspaceShell({
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-[248px] flex-col border-r border-white/[0.07] bg-[#091426] px-4 py-5 transition-transform duration-200 md:translate-x-0 ${isMenuOpen ? "translate-x-0" : "-translate-x-full"}`}
+        id="workspace-navigation"
+        className={`fixed inset-y-0 left-0 z-50 flex w-[248px] flex-col overflow-y-auto overscroll-contain border-r border-white/[0.07] bg-[#091426] px-4 py-5 transition-transform duration-200 md:translate-x-0 ${isMenuOpen ? "translate-x-0" : "-translate-x-full"}`}
       >
-        <Link href="/dashboard" className="mb-7 flex items-center gap-2.5 px-2">
-          <Image
-            src="/urdu-truth-logo.png"
-            alt=""
-            width={36}
-            height={36}
-            className="h-8 w-8 object-contain"
-          />
-          <span className="text-[13px] font-bold tracking-[0.15em] text-slate-200">
-            URDU <span className="text-cyan-300">TRUTH</span>
-          </span>
-        </Link>
+        <div className="mb-7 flex items-center justify-between gap-2">
+          <Link href="/dashboard" className="flex min-w-0 items-center gap-2.5 px-2">
+            <Image
+              src="/urdu-truth-logo.png"
+              alt=""
+              width={36}
+              height={36}
+              className="h-8 w-8 shrink-0 object-contain"
+            />
+            <span className="text-[13px] font-bold tracking-[0.15em] text-slate-200">
+              URDU <span className="text-cyan-300">TRUTH</span>
+            </span>
+          </Link>
+          <button
+            type="button"
+            aria-label="Close navigation menu"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] text-slate-300 transition hover:bg-white/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/60 md:hidden"
+            onClick={() => setIsMenuOpen(false)}
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" className="h-5 w-5" aria-hidden="true">
+              <path d="m6 6 12 12M18 6 6 18" strokeLinecap="round" />
+            </svg>
+          </button>
+        </div>
 
         <p className="mb-2 px-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-600">
           Workspace
@@ -254,9 +278,10 @@ export default function WorkspaceShell({
         <header className="sticky top-0 z-30 flex h-[68px] items-center gap-3 border-b border-white/[0.07] bg-[#070f1d]/90 px-4 backdrop-blur-xl sm:px-6 lg:px-8">
           <button
             type="button"
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.08] text-slate-300 hover:bg-white/[0.05] md:hidden"
             aria-label="Open navigation menu"
             aria-expanded={isMenuOpen}
+            aria-controls="workspace-navigation"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.08] text-slate-300 hover:bg-white/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/60 md:hidden"
             onClick={() => setIsMenuOpen(true)}
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" className="h-5 w-5" aria-hidden="true">
@@ -309,13 +334,13 @@ export default function WorkspaceShell({
           </Link>
         </header>
 
-        <main className="mx-auto w-full max-w-[1500px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+        <main className="mx-auto w-full max-w-[1500px] px-4 py-6 pb-24 sm:px-6 sm:pb-6 lg:px-8 lg:py-8">
           {children}
         </main>
 
         <Link
           href="/check"
-          className="fixed bottom-5 right-5 z-20 flex h-12 w-12 items-center justify-center rounded-full bg-cyan-400 text-[#06111f] shadow-lg shadow-cyan-950/40 transition hover:scale-105 sm:hidden"
+          className="fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] right-[calc(1.25rem+env(safe-area-inset-right))] z-20 flex h-12 w-12 items-center justify-center rounded-full bg-cyan-400 text-[#06111f] shadow-lg shadow-cyan-950/40 transition hover:scale-105 sm:hidden"
           aria-label="Check a post"
         >
           <UiIcon name="check" className="h-5 w-5" />
