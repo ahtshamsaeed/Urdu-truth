@@ -109,7 +109,7 @@ export default function Home() {
             radial-gradient(ellipse at 12% 100%, rgba(8, 145, 178, 0.08), transparent 26rem),
             #070e1b;
           color: #e8eef8;
-          font-family: Arial, Helvetica, sans-serif;
+          font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
         }
 
         .splash-grid {

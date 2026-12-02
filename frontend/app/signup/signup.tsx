@@ -287,7 +287,7 @@ export default function Signup({
                 The link expires in {LINK_EXPIRY_MINUTES} minutes.
               </p>
 
-              <div className="mx-auto mt-6 w-full max-w-[280px] space-y-3">
+              <div className="mx-auto mt-6 w-full max-w-[360px] space-y-3">
                 <button
                   type="button"
                   onClick={handleResendEmail}
@@ -355,7 +355,7 @@ export default function Signup({
                 Request a new confirmation email to activate your account.
               </p>
               <form
-                className="mx-auto mt-6 w-full max-w-[280px] space-y-3"
+                className="mx-auto mt-6 w-full max-w-[360px] space-y-3"
                 onSubmit={(event) => {
                   event.preventDefault();
                   void handleResendEmail();
@@ -427,7 +427,7 @@ export default function Signup({
             className="grid grid-cols-1 gap-4 sm:grid-cols-2"
             onSubmit={handleSignup}
           >
-            <div className="mx-auto w-full max-w-[280px] sm:col-span-2">
+            <div className="mx-auto w-full max-w-[360px] sm:col-span-2">
               <label htmlFor="full-name" className={labelClass}>
                 Full name
               </label>
@@ -444,7 +444,7 @@ export default function Signup({
               />
             </div>
 
-            <div className="mx-auto w-full max-w-[280px] sm:col-span-2">
+            <div className="mx-auto w-full max-w-[360px] sm:col-span-2">
               <label htmlFor="signup-email" className={labelClass}>
                 Email address
               </label>
@@ -464,7 +464,7 @@ export default function Signup({
               />
             </div>
 
-            <div className="mx-auto w-full max-w-[280px] sm:col-span-2">
+            <div className="mx-auto w-full max-w-[360px] sm:col-span-2">
               <label htmlFor="signup-password" className={labelClass}>
                 Password
               </label>
@@ -500,7 +500,7 @@ export default function Signup({
               </div>
             </div>
 
-            <div className="mx-auto w-full max-w-[280px] sm:col-span-2">
+            <div className="mx-auto w-full max-w-[360px] sm:col-span-2">
               <label htmlFor="confirm-password" className={labelClass}>
                 Confirm password
               </label>
@@ -562,7 +562,7 @@ export default function Signup({
 
             <label
               htmlFor="terms"
-              className="mx-auto flex w-full max-w-[280px] cursor-pointer items-start gap-2.5 pt-0.5 text-[13px] leading-5 text-slate-300 sm:col-span-2"
+              className="mx-auto flex w-full max-w-[360px] cursor-pointer items-start gap-2.5 pt-0.5 text-[13px] leading-5 text-slate-300 sm:col-span-2"
             >
               <input
                 id="terms"
@@ -595,7 +595,7 @@ export default function Signup({
             <button
               type="submit"
               disabled={isSubmitting}
-              className="signup-submit group relative mx-auto mt-1 flex h-11 w-full max-w-[280px] items-center justify-center gap-2 overflow-hidden rounded-xl bg-cyan-400 px-4 text-[14px] font-semibold text-[#04111b] shadow-[0_8px_28px_rgba(34,211,238,0.16)] transition duration-200 hover:-translate-y-0.5 hover:bg-cyan-300 hover:shadow-[0_12px_32px_rgba(34,211,238,0.24)] active:translate-y-0 disabled:cursor-wait disabled:opacity-70 sm:col-span-2"
+              className="signup-submit group relative mx-auto mt-1 flex h-11 w-full max-w-[360px] items-center justify-center gap-2 overflow-hidden rounded-xl bg-cyan-400 px-4 text-[14px] font-semibold text-[#04111b] shadow-[0_8px_28px_rgba(34,211,238,0.16)] transition duration-200 hover:-translate-y-0.5 hover:bg-cyan-300 hover:shadow-[0_12px_32px_rgba(34,211,238,0.24)] active:translate-y-0 disabled:cursor-wait disabled:opacity-70 sm:col-span-2"
             >
               {isSubmitting ? "Creating account..." : "Create account"}
               <svg
@@ -654,7 +654,7 @@ export default function Signup({
             type="button"
             onClick={handleGoogleSignIn}
             disabled={isSubmitting}
-            className="mx-auto flex h-11 w-full max-w-[280px] items-center justify-center gap-3 rounded-xl border border-slate-700/80 bg-white/[0.02] text-[14px] font-medium text-slate-300 transition hover:border-slate-600 hover:bg-white/[0.05] hover:text-white disabled:cursor-wait disabled:opacity-70"
+            className="mx-auto flex h-11 w-full max-w-[360px] items-center justify-center gap-3 rounded-xl border border-slate-700/80 bg-white/[0.02] text-[14px] font-medium text-slate-300 transition hover:border-slate-600 hover:bg-white/[0.05] hover:text-white disabled:cursor-wait disabled:opacity-70"
           >
             <svg
               viewBox="0 0 48 48"

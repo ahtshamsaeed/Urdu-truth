@@ -147,7 +147,7 @@ export default function Login({
           </div>
 
           <form className="space-y-4" onSubmit={handleLogin}>
-            <div className="mx-auto w-full max-w-[280px]">
+            <div className="mx-auto w-full max-w-[340px]">
               <label htmlFor="login-email" className="mb-2 block text-[13px] font-medium text-slate-300">
                 Email address
               </label>
@@ -162,7 +162,7 @@ export default function Login({
               />
             </div>
 
-            <div className="mx-auto w-full max-w-[280px]">
+            <div className="mx-auto w-full max-w-[340px]">
               <div className="mb-2 flex items-center justify-between">
                 <label htmlFor="password" className="block text-[13px] font-medium text-slate-300">
                   Password
@@ -200,7 +200,7 @@ export default function Login({
               </div>
             </div>
 
-            <label htmlFor="remember" className="mx-auto flex w-full max-w-[280px] cursor-pointer items-center gap-2.5 pt-0.5 text-[13px] text-slate-400">
+            <label htmlFor="remember" className="mx-auto flex w-full max-w-[340px] cursor-pointer items-center gap-2.5 pt-0.5 text-[13px] text-slate-400">
               <input
                 id="remember"
                 name="remember"
@@ -217,7 +217,7 @@ export default function Login({
             <button
               type="submit"
               disabled={isSubmitting}
-              className="login-submit group relative mx-auto mt-1 flex h-11 w-full max-w-[280px] items-center justify-center gap-2 overflow-hidden rounded-xl bg-cyan-400 px-4 text-[14px] font-semibold text-[#04111b] shadow-[0_8px_28px_rgba(34,211,238,0.16)] transition duration-200 hover:-translate-y-0.5 hover:bg-cyan-300 hover:shadow-[0_12px_32px_rgba(34,211,238,0.24)] active:translate-y-0 disabled:cursor-wait disabled:opacity-70"
+              className="login-submit group relative mx-auto mt-1 flex h-11 w-full max-w-[340px] items-center justify-center gap-2 overflow-hidden rounded-xl bg-cyan-400 px-4 text-[14px] font-semibold text-[#04111b] shadow-[0_8px_28px_rgba(34,211,238,0.16)] transition duration-200 hover:-translate-y-0.5 hover:bg-cyan-300 hover:shadow-[0_12px_32px_rgba(34,211,238,0.24)] active:translate-y-0 disabled:cursor-wait disabled:opacity-70"
             >
               {isSubmitting ? "Signing in..." : "Sign in"}
               <svg viewBox="0 0 20 20" fill="none" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true">
@@ -254,7 +254,7 @@ export default function Login({
             type="button"
             onClick={handleGoogleSignIn}
             disabled={isSubmitting}
-            className="mx-auto flex h-11 w-full max-w-[280px] items-center justify-center gap-3 rounded-xl border border-slate-700/80 bg-white/[0.02] text-[14px] font-medium text-slate-300 transition hover:border-slate-600 hover:bg-white/[0.05] hover:text-white disabled:cursor-wait disabled:opacity-70"
+            className="mx-auto flex h-11 w-full max-w-[340px] items-center justify-center gap-3 rounded-xl border border-slate-700/80 bg-white/[0.02] text-[14px] font-medium text-slate-300 transition hover:border-slate-600 hover:bg-white/[0.05] hover:text-white disabled:cursor-wait disabled:opacity-70"
           >
             <svg
               viewBox="0 0 24 24"

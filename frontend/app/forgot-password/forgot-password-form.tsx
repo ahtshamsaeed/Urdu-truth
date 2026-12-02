@@ -173,7 +173,7 @@ export default function ForgotPasswordForm({
             </div>
           ) : (
             <form
-              className="mx-auto w-full max-w-[280px] space-y-4"
+              className="mx-auto w-full max-w-[340px] space-y-4"
               onSubmit={handleSubmit}
             >
               <div>
@@ -212,7 +212,7 @@ export default function ForgotPasswordForm({
           {errorMessage && (
             <p
               role="alert"
-              className="mx-auto mt-4 max-w-[280px] rounded-lg border border-rose-400/20 bg-rose-400/[0.08] px-3 py-2 text-[12px] leading-5 text-rose-200"
+              className="mx-auto mt-4 max-w-[340px] rounded-lg border border-rose-400/20 bg-rose-400/[0.08] px-3 py-2 text-[12px] leading-5 text-rose-200"
             >
               {errorMessage}
             </p>
