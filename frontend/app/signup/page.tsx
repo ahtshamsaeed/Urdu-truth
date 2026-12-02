@@ -1,5 +1,10 @@
 import Signup from "./signup";
 
-export default function SignupPage() {
-  return <Signup />;
+export default async function SignupPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string }>;
+}) {
+  const { error } = await searchParams;
+  return <Signup initialError={error} />;
 }

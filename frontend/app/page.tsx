@@ -34,7 +34,6 @@ export default function Home() {
             alt=""
             width={800}
             height={350}
-            priority
             className="brand-mark"
           />
           <span className="brand-name">
@@ -44,6 +43,10 @@ export default function Home() {
 
         <div className="splash-hero">
           <div className="hero-copy">
+            <p className="hero-eyebrow">
+              <span aria-hidden="true" />
+              AI-POWERED FACT CHECKING
+            </p>
             <h1>
               Detect misinformation.
               <span>Verify what matters.</span>
@@ -83,7 +86,7 @@ export default function Home() {
             </div>
             <span className="loading-label">
               <span className="status-dot" />
-              Preparing your workspace
+              Facts first. Noise last.
             </span>
           </div>
         </div>
@@ -102,8 +105,8 @@ export default function Home() {
           padding: clamp(32px, 6.2vh, 62px) clamp(28px, 8vw, 112px)
             clamp(28px, 5vh, 52px);
           background:
-            radial-gradient(ellipse at 88% 12%, rgba(13, 148, 170, 0.12), transparent 24rem),
-            radial-gradient(ellipse at 15% 82%, rgba(8, 145, 178, 0.13), transparent 24rem),
+            radial-gradient(ellipse at 50% 42%, rgba(13, 148, 170, 0.16), transparent 34rem),
+            radial-gradient(ellipse at 12% 100%, rgba(8, 145, 178, 0.08), transparent 26rem),
             #070e1b;
           color: #e8eef8;
           font-family: Arial, Helvetica, sans-serif;
@@ -116,8 +119,8 @@ export default function Home() {
           background-image: radial-gradient(rgba(34, 211, 238, 0.2) 1px, transparent 1px);
           background-position: 4px 4px;
           background-size: 24px 24px;
-          mask-image: linear-gradient(90deg, black, transparent 84%);
-          opacity: 0.35;
+          mask-image: radial-gradient(ellipse at center, black, transparent 78%);
+          opacity: 0.22;
           animation: grid-arrive 900ms ease-out both;
         }
 
@@ -133,13 +136,13 @@ export default function Home() {
         }
 
         .splash-glow-top {
-          top: -28%;
-          right: 2%;
+          top: 5%;
+          right: 18%;
         }
 
         .splash-glow-bottom {
-          bottom: -38%;
-          left: -14%;
+          bottom: -42%;
+          left: 28%;
           background: rgba(8, 145, 178, 0.1);
         }
 
@@ -150,6 +153,7 @@ export default function Home() {
           margin: 0 auto;
           flex-direction: column;
           justify-content: space-between;
+          align-items: center;
         }
 
         .brand {
@@ -157,6 +161,7 @@ export default function Home() {
           width: fit-content;
           align-items: center;
           gap: 10px;
+          margin: 0 auto;
           animation: fade-up 550ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
         }
 
@@ -183,21 +188,49 @@ export default function Home() {
 
         .splash-hero {
           width: 100%;
-          max-width: 760px;
-          margin: auto 0;
-          padding: clamp(42px, 7vh, 76px) 0;
+          max-width: 900px;
+          margin: auto;
+          padding: clamp(30px, 5vh, 54px) 0;
+          text-align: center;
         }
 
         .hero-copy {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
           animation: fade-up 700ms 100ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+        }
+
+        .hero-eyebrow {
+          display: inline-flex;
+          align-items: center;
+          gap: 9px;
+          margin: 0 0 19px;
+          border: 1px solid rgba(34, 211, 238, 0.2);
+          border-radius: 999px;
+          padding: 7px 12px;
+          background: rgba(34, 211, 238, 0.055);
+          color: #8aa4b8;
+          font-size: 0.65rem;
+          font-weight: 600;
+          letter-spacing: 0.16em;
+        }
+
+        .hero-eyebrow span {
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: #22d3ee;
+          box-shadow: 0 0 10px rgba(34, 211, 238, 0.7);
         }
 
         .splash h1 {
           margin: 0;
-          font-size: clamp(2.25rem, 5.5vw, 4rem);
+          font-size: clamp(2.45rem, 5.6vw, 4.5rem);
           font-weight: 750;
-          line-height: 1.12;
+          line-height: 1.08;
           letter-spacing: -0.045em;
+          text-wrap: balance;
         }
 
         .splash h1 span {
@@ -206,8 +239,8 @@ export default function Home() {
         }
 
         .hero-description {
-          max-width: 560px;
-          margin: 22px 0 0;
+          max-width: 590px;
+          margin: 20px auto 0;
           color: #a0afc3;
           font-size: clamp(0.95rem, 1.7vw, 1.08rem);
           line-height: 1.75;
@@ -216,9 +249,11 @@ export default function Home() {
         .urdu-message {
           width: fit-content;
           max-width: 100%;
-          margin: 27px 0 0;
-          border-right: 2px solid #22d3ee;
-          padding: 1px 14px 3px 0;
+          margin: 24px auto 0;
+          border: 1px solid rgba(34, 211, 238, 0.15);
+          border-radius: 999px;
+          padding: 2px 18px 5px;
+          background: rgba(34, 211, 238, 0.045);
           color: #dce5f2;
           font-family: "Noto Nastaliq Urdu", "Noto Naskh Arabic", "Segoe UI", serif;
           font-size: clamp(1.18rem, 3.2vw, 1.7rem);
@@ -227,9 +262,11 @@ export default function Home() {
         }
 
         .feature-list {
-          display: grid;
-          gap: 12px;
-          margin: 22px 0 0;
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 10px;
+          margin: 27px 0 0;
           padding: 0;
           color: #aab7c9;
           font-size: 0.94rem;
@@ -240,15 +277,30 @@ export default function Home() {
         .feature-list li {
           display: flex;
           align-items: center;
-          gap: 12px;
-          min-height: 24px;
+          gap: 9px;
+          min-height: 42px;
+          border: 1px solid rgba(148, 163, 184, 0.1);
+          border-radius: 12px;
+          padding: 0 14px;
+          background: rgba(15, 23, 42, 0.42);
+          font-size: 0.82rem;
+          transition:
+            border-color 180ms ease,
+            background 180ms ease,
+            transform 180ms ease;
+        }
+
+        .feature-list li:hover {
+          transform: translateY(-2px);
+          border-color: rgba(34, 211, 238, 0.24);
+          background: rgba(34, 211, 238, 0.055);
         }
 
         .check-icon {
           display: inline-flex;
-          width: 22px;
-          height: 22px;
-          flex: 0 0 22px;
+          width: 19px;
+          height: 19px;
+          flex: 0 0 19px;
           align-items: center;
           justify-content: center;
           border: 1px solid rgba(34, 211, 238, 0.52);
@@ -258,45 +310,70 @@ export default function Home() {
         }
 
         .check-icon svg {
-          width: 14px;
-          height: 14px;
+          width: 12px;
+          height: 12px;
         }
 
         .loading {
+          display: grid;
           width: min(320px, 100%);
-          margin-top: 28px;
+          justify-items: stretch;
+          gap: 9px;
+          margin: 28px auto 0;
+          text-align: center;
           animation: fade-up 550ms 650ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
         }
 
         .loading-track {
+          position: relative;
           width: 100%;
-          height: 3px;
+          height: 5px;
           overflow: hidden;
           border-radius: 999px;
-          background: rgba(226, 232, 240, 0.1);
+          border: 1px solid rgba(148, 163, 184, 0.12);
+          background: rgba(15, 23, 42, 0.9);
+          box-shadow:
+            inset 0 1px 2px rgba(0, 0, 0, 0.35),
+            0 0 22px rgba(34, 211, 238, 0.06);
         }
 
         .loading-bar {
+          position: relative;
           width: 100%;
           height: 100%;
           transform: scaleX(0);
           transform-origin: left;
           border-radius: inherit;
-          background: linear-gradient(90deg, #0891b2, #22d3ee 68%, #a5f3fc);
-          box-shadow: 0 0 14px rgba(34, 211, 238, 0.45);
-          animation: progress 2.25s cubic-bezier(0.3, 0, 0.2, 1) 100ms forwards;
+          background: linear-gradient(90deg, #0891b2, #22d3ee 58%, #a5f3fc);
+          box-shadow:
+            0 0 10px rgba(34, 211, 238, 0.55),
+            0 0 22px rgba(34, 211, 238, 0.24);
+          animation: progress 2.4s cubic-bezier(0.22, 0.72, 0.24, 1) 120ms forwards;
+        }
+
+        .loading-bar::after {
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 255, 255, 0.58),
+            transparent
+          );
+          content: "";
+          animation: progress-shine 1.15s ease-in-out 350ms 2;
         }
 
         .loading-label {
           display: flex;
           align-items: center;
+          justify-content: center;
           gap: 9px;
-          margin-top: 11px;
-          color: #6f8198;
-          font-size: 0.68rem;
-          font-weight: 500;
-          letter-spacing: 0.12em;
-          text-transform: uppercase;
+          margin-top: 0;
+          color: #aab9cb;
+          font-size: 0.78rem;
+          font-weight: 600;
+          letter-spacing: 0.035em;
         }
 
         .status-dot {
@@ -312,6 +389,8 @@ export default function Home() {
         .splash-footer {
           color: #718198;
           font-size: 0.75rem;
+          text-align: center;
+          letter-spacing: 0.04em;
           animation: fade-up 500ms 550ms ease-out both;
         }
 
@@ -338,6 +417,15 @@ export default function Home() {
         @keyframes progress {
           to {
             transform: scaleX(1);
+          }
+        }
+
+        @keyframes progress-shine {
+          from {
+            transform: translateX(-100%);
+          }
+          to {
+            transform: translateX(100%);
           }
         }
 
@@ -378,37 +466,43 @@ export default function Home() {
           }
 
           .splash-hero {
-            padding: 60px 0;
+            padding: 44px 0;
           }
 
           .splash h1 {
-            font-size: clamp(2.15rem, 8vw, 3.4rem);
+            font-size: clamp(2.15rem, 8vw, 3.5rem);
             line-height: 1.14;
           }
 
           .hero-description {
             max-width: 440px;
-            margin-top: 17px;
+            margin-top: 15px;
             font-size: 0.94rem;
             line-height: 1.7;
           }
 
           .urdu-message {
-            margin-top: 22px;
-            padding-right: 11px;
+            margin-top: 18px;
+            padding-right: 14px;
+            padding-left: 14px;
             font-size: clamp(1.05rem, 5vw, 1.45rem);
             line-height: 1.95;
           }
 
           .feature-list {
-            gap: 11px;
-            margin-top: 18px;
-            font-size: 0.88rem;
+            gap: 8px;
+            margin-top: 20px;
+          }
+
+          .feature-list li {
+            min-height: 38px;
+            padding: 0 10px;
+            font-size: 0.76rem;
           }
 
           .loading {
-            width: min(290px, 100%);
-            margin-top: 23px;
+            width: min(280px, 100%);
+            margin-top: 24px;
           }
         }
 
@@ -422,7 +516,7 @@ export default function Home() {
           }
 
           .splash-hero {
-            padding: 42px 0;
+            padding: 32px 0;
           }
 
           .splash h1 {
@@ -438,7 +532,12 @@ export default function Home() {
           }
 
           .feature-list {
-            font-size: 0.82rem;
+            font-size: 0.76rem;
+          }
+
+          .feature-list li {
+            width: 100%;
+            justify-content: flex-start;
           }
         }
 

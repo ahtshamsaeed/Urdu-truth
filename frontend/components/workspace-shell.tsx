@@ -4,11 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import type { User } from "@supabase/supabase-js";
 import {
-  AuthApiError,
-  authRequest,
-  type AuthenticatedUser,
-} from "../lib/auth-api";
+  clearSessionPreference,
+  createSupabaseBrowserClient,
+} from "../lib/supabase/client";
 
 const navigation = [
   { label: "Dashboard", href: "/dashboard", icon: "dashboard" },
@@ -63,33 +63,60 @@ export default function WorkspaceShell({
   const pathname = usePathname();
   const router = useRouter();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [currentUser, setCurrentUser] = useState<AuthenticatedUser | null>(null);
+  const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [authError, setAuthError] = useState("");
   const [authAttempt, setAuthAttempt] = useState(0);
   const [isSigningOut, setIsSigningOut] = useState(false);
+  const [isAuthLoading, setIsAuthLoading] = useState(true);
 
   useEffect(() => {
     let isActive = true;
+    let unsubscribe = () => {};
 
-    authRequest<AuthenticatedUser>("/auth/me")
-      .then((user) => {
-        if (isActive) setCurrentUser(user);
-      })
-      .catch((error: unknown) => {
+    void Promise.resolve().then(async () => {
+      try {
+        const supabase = createSupabaseBrowserClient();
+        const {
+          data: { subscription },
+        } = supabase.auth.onAuthStateChange((_event, session) => {
+          if (!isActive) return;
+          if (session?.user) {
+            setCurrentUser(session.user);
+            setAuthError("");
+          } else {
+            setCurrentUser(null);
+            router.replace("/login");
+          }
+        });
+        unsubscribe = () => subscription.unsubscribe();
+
+        const {
+          data: { user },
+          error,
+        } = await supabase.auth.getUser();
+        if (error) throw error;
         if (!isActive) return;
-        if (error instanceof AuthApiError && error.status === 401) {
+        if (!user) {
           router.replace("/login");
           return;
         }
+        setCurrentUser(user);
+        setAuthError("");
+        setIsAuthLoading(false);
+      } catch (error) {
+        if (!isActive) return;
         setAuthError(
           error instanceof Error
             ? error.message
-            : "Could not verify your session.",
+            : "Could not verify your Supabase session.",
         );
-      });
+        setIsAuthLoading(false);
+      }
+    });
 
     return () => {
       isActive = false;
+      unsubscribe();
     };
   }, [authAttempt, router]);
 
@@ -97,7 +124,10 @@ export default function WorkspaceShell({
     setIsSigningOut(true);
     setAuthError("");
     try {
-      await authRequest<void>("/auth/logout", { method: "POST" });
+      const supabase = createSupabaseBrowserClient();
+      const { error } = await supabase.auth.signOut();
+      if (error) throw error;
+      clearSessionPreference();
       router.replace("/login");
     } catch (error) {
       setAuthError(
@@ -122,6 +152,7 @@ export default function WorkspaceShell({
                 onClick={() => {
                   setCurrentUser(null);
                   setAuthError("");
+                  setIsAuthLoading(true);
                   setAuthAttempt((attempt) => attempt + 1);
                 }}
                 className="mt-5 rounded-lg bg-cyan-400 px-4 py-2 text-sm font-semibold text-[#06111f]"
@@ -129,9 +160,13 @@ export default function WorkspaceShell({
                 Try again
               </button>
             </>
-          ) : (
+          ) : isAuthLoading ? (
             <p role="status" className="text-sm text-slate-300">
               Verifying your UrduTruth account…
+            </p>
+          ) : (
+            <p role="alert" className="text-sm leading-6 text-rose-200">
+              No active session. Redirecting to sign in…
             </p>
           )}
         </section>
@@ -263,7 +298,9 @@ export default function WorkspaceShell({
             aria-label="Open profile"
             className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-cyan-300 to-teal-500 text-[11px] font-bold text-[#06111f] ring-2 ring-cyan-300/10"
           >
-            {currentUser.full_name
+            {(typeof currentUser.user_metadata.full_name === "string"
+              ? currentUser.user_metadata.full_name
+              : currentUser.email ?? currentUser.phone ?? "UrduTruth user")
               .split(/\s+/)
               .slice(0, 2)
               .map((part) => part[0])
