@@ -183,7 +183,7 @@ export default function CheckPostForm() {
                   />
                 </svg>
               </span>
-              <span className="text-[13px] font-medium text-slate-200">
+              <span className="max-w-full break-all text-[13px] font-medium text-slate-200">
                 {selectedFile ? selectedFile.name : "Drop image here or browse"}
               </span>
               <span className="mt-1.5 text-[11px] text-slate-500">
@@ -225,7 +225,7 @@ export default function CheckPostForm() {
           <button
             type="submit"
             disabled={isSubmitting || (!text.trim() && !selectedFile)}
-            className="inline-flex h-10 min-w-[145px] items-center justify-center gap-2 rounded-lg bg-cyan-400 px-4 text-xs font-semibold text-[#06111f] transition hover:bg-cyan-300 disabled:cursor-wait disabled:opacity-60"
+            className="inline-flex min-h-11 min-w-[145px] items-center justify-center gap-2 rounded-lg bg-cyan-400 px-4 text-xs font-semibold text-[#06111f] transition hover:bg-cyan-300 disabled:cursor-wait disabled:opacity-60"
           >
             {isSubmitting ? (
               <>

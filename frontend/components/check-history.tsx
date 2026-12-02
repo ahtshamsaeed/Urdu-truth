@@ -141,7 +141,7 @@ export default function CheckHistory({
                 onClick={() => void deleteCheck(check.id)}
                 disabled={deletingId !== null}
                 aria-label={`Delete check: ${check.input_text.slice(0, 60)}`}
-                className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-white/[0.08] px-2.5 text-[11px] text-slate-400 transition hover:border-rose-400/25 hover:bg-rose-400/[0.06] hover:text-rose-300 disabled:cursor-wait disabled:opacity-50"
+                className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-lg border border-white/[0.08] px-2.5 text-[11px] text-slate-400 transition hover:border-rose-400/25 hover:bg-rose-400/[0.06] hover:text-rose-300 disabled:cursor-wait disabled:opacity-50"
               >
                 {deletingId === check.id ? "Deleting…" : "Delete"}
               </button>

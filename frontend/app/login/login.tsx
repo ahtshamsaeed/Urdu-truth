@@ -189,7 +189,7 @@ export default function Login({
                   onClick={() => setIsPasswordVisible((visible) => !visible)}
                   aria-label={isPasswordVisible ? "Hide password" : "Show password"}
                   aria-pressed={isPasswordVisible}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded p-1 text-slate-400 transition hover:text-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                  className="absolute right-0 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded text-slate-400 transition hover:text-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                 >
                   <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" aria-hidden="true">
                     <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
@@ -200,7 +200,7 @@ export default function Login({
               </div>
             </div>
 
-            <label htmlFor="remember" className="mx-auto flex w-full max-w-[340px] cursor-pointer items-center gap-2.5 pt-0.5 text-[13px] text-slate-400">
+            <label htmlFor="remember" className="mx-auto flex min-h-11 w-full max-w-[340px] cursor-pointer items-center gap-2.5 pt-0.5 text-[13px] text-slate-400">
               <input
                 id="remember"
                 name="remember"

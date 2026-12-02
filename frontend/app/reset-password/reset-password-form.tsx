@@ -136,7 +136,7 @@ export default function ResetPasswordForm() {
                   onClick={() => setIsPasswordVisible((visible) => !visible)}
                   aria-label={isPasswordVisible ? "Hide password" : "Show password"}
                   aria-pressed={isPasswordVisible}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded p-1 text-slate-400 transition hover:text-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                  className="absolute right-0 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded text-slate-400 transition hover:text-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                 >
                   <PasswordVisibilityIcon visible={isPasswordVisible} />
                 </button>
@@ -182,7 +182,7 @@ export default function ResetPasswordForm() {
                       : "Show confirm password"
                   }
                   aria-pressed={isConfirmPasswordVisible}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded p-1 text-slate-400 transition hover:text-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                  className="absolute right-0 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded text-slate-400 transition hover:text-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                 >
                   <PasswordVisibilityIcon visible={isConfirmPasswordVisible} />
                 </button>

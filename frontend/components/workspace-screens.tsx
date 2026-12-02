@@ -208,7 +208,7 @@ export function DashboardScreen() {
         action={<ActionLink href="/check"><UiIcon name="check" />Check a post</ActionLink>}
       />
 
-      <section className="mb-5 grid grid-cols-2 gap-3 xl:grid-cols-4">
+      <section className="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <MetricCard label="Checks completed" value="128" note="↑ 12% this month" />
         <MetricCard label="Likely fake" value="47" note="Claims needing attention" tone="red" />
         <MetricCard label="Likely real" value="68" note="Supported by evidence" tone="green" />
@@ -495,7 +495,7 @@ export function EvidenceScreen() {
               <p className="mt-4 border-t border-white/[0.06] pt-3 text-[11px] leading-5 text-slate-400">
                 {index === 0 ? "Published guidance provides useful context for assessing the central details in the post." : "This reference is included as context and should be reviewed alongside primary sources."}
               </p>
-              <button type="button" className="mt-3 text-[11px] font-medium text-cyan-300 hover:text-cyan-200">View source ↗</button>
+              <button type="button" className="mt-3 inline-flex min-h-11 items-center text-[11px] font-medium text-cyan-300 hover:text-cyan-200">View source ↗</button>
             </article>
           ))}
         </div>
@@ -520,7 +520,7 @@ export function HistoryScreen() {
       <PageHeader eyebrow="Your activity" title="Check history" description="Find and revisit your recent fact-checks." action={<ActionLink href="/check"><UiIcon name="check" />Check a post</ActionLink>} />
       <Panel title="Recent checks" description="Sample activity from your workspace" action={<span className="text-[10px] text-slate-500">{filtered.length} checks</span>}>
         <div className="mb-4 flex flex-wrap gap-2">
-          {filters.map((item) => <button type="button" key={item} onClick={() => setFilter(item)} className={`rounded-full border px-3 py-1.5 text-[10px] transition ${filter === item ? "border-cyan-300/30 bg-cyan-300/[0.08] text-cyan-200" : "border-white/[0.08] text-slate-500 hover:text-slate-300"}`}>{item}</button>)}
+          {filters.map((item) => <button type="button" key={item} onClick={() => setFilter(item)} className={`min-h-11 rounded-full border px-3 text-[10px] transition ${filter === item ? "border-cyan-300/30 bg-cyan-300/[0.08] text-cyan-200" : "border-white/[0.08] text-slate-500 hover:text-slate-300"}`}>{item}</button>)}
         </div>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[620px] text-left">
@@ -555,7 +555,7 @@ export function SavedChecksScreen() {
             <p className="text-[13px] leading-6 text-slate-200" lang="ur" dir="rtl">{claim.text}</p>
             <div className="mt-4 flex items-center justify-between border-t border-white/[0.06] pt-3">
               <span className="text-[10px] text-slate-500">{claim.source}</span>
-              <Link href={claim.href} className="text-[11px] font-medium text-cyan-300 hover:text-cyan-200">View check →</Link>
+              <Link href={claim.href} className="inline-flex min-h-11 items-center text-[11px] font-medium text-cyan-300 hover:text-cyan-200">View check →</Link>
             </div>
           </article>
         ))}
@@ -577,8 +577,10 @@ function Toggle({
   return (
     <div className="flex items-center justify-between gap-4 py-3.5">
       <div><p className="text-[12px] font-medium text-slate-200">{label}</p><p className="mt-1 text-[11px] text-slate-500">{description}</p></div>
-      <button type="button" role="switch" aria-checked={enabled} aria-label={label} onClick={() => setEnabled(!enabled)} className={`relative h-6 w-11 shrink-0 rounded-full transition ${enabled ? "bg-cyan-400" : "bg-slate-700"}`}>
-        <span className={`absolute top-1 h-4 w-4 rounded-full bg-white transition-all ${enabled ? "left-6" : "left-1"}`} />
+      <button type="button" role="switch" aria-checked={enabled} aria-label={label} onClick={() => setEnabled(!enabled)} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/60">
+        <span className={`relative block h-6 w-11 rounded-full transition ${enabled ? "bg-cyan-400" : "bg-slate-700"}`}>
+          <span className={`absolute top-1 h-4 w-4 rounded-full bg-white transition-all ${enabled ? "left-6" : "left-1"}`} />
+        </span>
       </button>
     </div>
   );
@@ -636,7 +638,7 @@ export function ProfileScreen({
 
   return (
     <>
-      <PageHeader eyebrow="Your account" title="Profile" description="Manage the profile details associated with this workspace." action={<button type="button" className="h-9 rounded-lg border border-white/[0.1] px-3.5 text-xs text-slate-300 transition hover:border-cyan-300/30 hover:text-cyan-200">Edit profile</button>} />
+      <PageHeader eyebrow="Your account" title="Profile" description="Manage the profile details associated with this workspace." action={<button type="button" className="min-h-11 rounded-lg border border-white/[0.1] px-3.5 text-xs text-slate-300 transition hover:border-cyan-300/30 hover:text-cyan-200">Edit profile</button>} />
       <div className="grid gap-4 xl:grid-cols-[300px_1fr]">
         <section className={`${panelClass} p-5 text-center`}>
           <div className="mx-auto flex h-[76px] w-[76px] items-center justify-center rounded-full bg-gradient-to-br from-cyan-300 to-teal-600 text-2xl font-semibold text-[#06111f] ring-4 ring-cyan-300/[0.08]">{initials || "U"}</div>
